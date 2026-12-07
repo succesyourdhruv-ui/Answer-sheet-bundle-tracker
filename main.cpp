@@ -108,3 +108,84 @@ public:
     }
 };
 
+
+
+class ExamCell {
+private:
+    Bundle** bundles;
+    int totalBundles;
+    int nextSheetID;
+
+public:
+    ExamCell(int totalSheets) {
+        if (totalSheets <= 0)
+            throw invalid_argument("Enter a valid sheet count!");
+
+        totalBundles = (totalSheets + CAPACITY - 1) / CAPACITY;
+        nextSheetID = 1;
+
+        bundles = new Bundle*[totalBundles];
+
+        int created = 0;
+
+        try {
+            for (; created < totalBundles; created++) {
+                bundles[created] = new Bundle(created + 1);
+            }
+        }
+        catch (...) {
+            while (created > 0)
+                delete bundles[--created];
+
+            delete[] bundles;
+            throw;
+        }
+
+        
+        for (int i = 0; i < totalSheets; i++) {
+            bundles[i / CAPACITY]->addSheet(nextSheetID++);
+        }
+
+        cout << "\nAutomatically created "
+             << totalBundles << " bundles.\n";
+    }
+
+    
+    int findAvailableBundle() {
+        for (int i = 0; i < totalBundles; i++) {
+            if (!bundles[i]->isAssigned() &&
+                bundles[i]->getCount() > 0)
+                return i;
+        }
+
+        return -1;
+    }
+
+    void autoIssue(string name) {
+        int index = findAvailableBundle();
+
+        if (index == -1)
+            throw runtime_error("No available bundle!");
+
+        bundles[index]->issue(name);
+    }
+
+    void returnByEvaluator(string name) {
+        for (int i = 0; i < totalBundles; i++) {
+            if (bundles[i]->evaluator.name == name) {
+                bundles[i]->returnBundle();
+                return;
+            }
+        }
+
+        throw runtime_error("Evaluator not found!");
+    }
+
+    void transfer(int from, int to, int number) {
+        if (from < 1 || from > totalBundles ||
+            to < 1 || to > totalBundles || from == to)
+            throw out_of_range("Invalid bundle selection!");
+
+        bundles[from - 1]->transfer(
+            *bundles[to - 1], number);
+    }
