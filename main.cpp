@@ -189,3 +189,19 @@ public:
         bundles[from - 1]->transfer(
             *bundles[to - 1], number);
     }
+    void display() {
+        cout << "\n===== CURRENT BUNDLE STATUS =====\n";
+
+        for (int i = 0; i < totalBundles; i++)
+            bundles[i]->display();
+    }
+
+    ~ExamCell() {
+        for (int i = 0; i < totalBundles; i++)
+            delete bundles[i];
+
+        delete[] bundles;
+
+        cout << "Exam Cell Memory Released\n";
+    }
+};
