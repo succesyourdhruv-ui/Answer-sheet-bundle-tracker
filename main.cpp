@@ -205,3 +205,85 @@ public:
         cout << "Exam Cell Memory Released\n";
     }
 };
+int main() {
+    try {
+        int totalSheets;
+
+        cout << "=================================\n";
+        cout << " SMART ANSWER SHEET TRACKER\n";
+        cout << "=================================\n";
+
+        cout << "Enter total answer sheets: ";
+        cin >> totalSheets;
+
+        ExamCell exam(totalSheets);
+
+        int choice;
+
+        do {
+            cout << "\n========== MENU ==========\n";
+            cout << "1. Auto Issue Bundle\n";
+            cout << "2. Return Bundle\n";
+            cout << "3. Transfer Sheets\n";
+            cout << "4. Display All Bundles\n";
+            cout << "5. Exit\n";
+            cout << "Enter choice: ";
+            cin >> choice;
+
+            try {
+                if (choice == 1) {
+                    string name;
+                    cout << "Enter evaluator name: ";
+                    cin >> name;
+
+                    exam.autoIssue(name);
+                }
+
+                else if (choice == 2) {
+                    string name;
+                    cout << "Enter evaluator name: ";
+                    cin >> name;
+
+                    exam.returnByEvaluator(name);
+                }
+
+                else if (choice == 3) {
+                    int from, to, number;
+
+                    cout << "Source Bundle ID: ";
+                    cin >> from;
+
+                    cout << "Target Bundle ID: ";
+                    cin >> to;
+
+                    cout << "Number of sheets: ";
+                    cin >> number;
+
+                    exam.transfer(from, to, number);
+                }
+
+                else if (choice == 4) {
+                    exam.display();
+                }
+
+                else if (choice == 5) {
+                    cout << "Exiting System...\n";
+                }
+
+                else {
+                    cout << "Invalid menu choice!\n";
+                }
+            }
+            catch (const exception& e) {
+                cout << "Error: " << e.what() << endl;
+            }
+
+        } while (choice != 5);
+
+    }
+    catch (const exception& e) {
+        cout << "System Error: " << e.what() << endl;
+    }
+
+    return 0;
+}
